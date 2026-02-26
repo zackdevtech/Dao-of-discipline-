@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dao of Discipline ⚔️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06000f;
+  --bg2: #0d0020;
+  --bg3: #130030;
+  --gold: #c9a84c;
+  --gold2: #f0d060;
+  --cyan: #00e5ff;
+  --cyan2: #80f0ff;
+  --red: #ff3c3c;
+  --purple: #8b00ff;
+  --purple2: #b44fff;
+  --green: #00ff88;
+  --card: rgba(20,0,50,0.85);
+  --border: rgba(201,168,76,0.3);
+  --border2: rgba(0,229,255,0.2);
+  --text: #e8dfc8;
+  --text2: #a89878;
+  --glow-gold: 0 0 15px rgba(201,168,76,0.6), 0 0 40px rgba(201,168,76,0.2);
+  --glow-cyan: 0 0 15px rgba(0,229,255,0.6), 0 0 40px rgba(0,229,255,0.2);
+  --glow-red: 0 0 15px rgba(255,60,60,0.6);
+  --glow-purple: 0 0 20px rgba(139,0,255,0.5);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(ellipse at 20% 20%, rgba(139,0,255,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(0,229,255,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.03) 0%, transparent 70%);
+}
+
+/* Stars background */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: 
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 40%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 75%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 30%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 50%, rgba(200,180,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 60%, rgba(200,180,255,0.2) 0%, transparent 100%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  bottom: 0; left:0; right:0;
+  background: rgba(6,0,15,0.95);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  z-index: 100;
+  backdrop-filter: blur(20px);
+}
+.nav-btn {
+  background: none; border: none;
+  color: var(--text2);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px; font-weight:600;
+  letter-spacing:1px;
+  cursor: pointer;
+  display: flex; flex-direction:column; align-items:center; gap:3px;
+  padding: 4px 12px;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+.nav-btn .icon { font-size: 20px; }
+.nav-btn.active { color: var(--gold); text-shadow: var(--glow-gold); }
+.nav-btn:hover { color: var(--cyan); }
+
+/* MAIN */
+.main { padding: 0 0 80px; position:relative; z-index:1; }
+
+/* VIEWS */
+.view { display:none; padding:16px; max-width:480px; margin:0 auto; }
+.view.active { display:block; }
+
+/* HEADER */
+.page-header {
+  text-align:center;
+  padding: 20px 0 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom:16px;
+}
+.page-header h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size:18px;
+  color: var(--gold);
+  text-shadow: var(--glow-gold);
+  letter-spacing: 2px;
+}
+
+/* CARD */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.03) 0%, transparent 60%);
+  pointer-events:none;
+}
+.card-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size:11px;
+  color: var(--gold);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+  display:flex; align-items:center; gap:8px;
+}
+
+/* REALM BADGE */
+.realm-badge {
+  display:inline-block;
+  border: 1px solid var(--gold);
+  border-radius:6px;
+  padding: 3px 10px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size:12px;
+  color: var(--gold2);
+  text-shadow: var(--glow-gold);
+  box-shadow: var(--glow-gold), inset 0 0 20px rgba(201,168,76,0.1);
+  letter-spacing:1px;
+}
+.realm-badge.cyan {
+  border-color: var(--cyan);
+  color: var(--cyan2);
+  text-shadow: var(--glow-cyan);
+  box-shadow: var(--glow-cyan), inset 0 0 20px rgba(0,229,255,0.1);
+}
+.realm-badge.purple {
+  border-color: var(--purple2);
+  color: var(--purple2);
+  box-shadow: var(--glow-purple), inset 0 0 20px rgba(139,0,255,0.1);
+}
+
+/* PROGRESS BAR (Qi Vein) */
+.qi-bar-wrap {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--border2);
+  border-radius:20px;
+  height:14px;
+  overflow:hidden;
+  position:relative;
+  margin: 6px 0;
+}
+.qi-bar {
+  height:100%;
+  border-radius:20px;
+  background: linear-gradient(90deg, #003366, var(--cyan), var(--cyan2));
+  box-shadow: 0 0 10px var(--cyan), 0 0 20px rgba(0,229,255,0.4);
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+}
+.qi-bar::after {
+  content:'';
+  position:absolute;
+  top:2px; left:5px; right:5px;
+  height:3px;
+  background: rgba(255,255,255,0.3);
+  border-radius:2px;
+}
+.qi-bar.gold {
+  background: linear-gradient(90deg, #5a3a00, var(--gold), var(--gold2));
+  box-shadow: 0 0 10px var(--gold), 0 0 20px rgba(201,168,76,0.4);
+}
+.qi-bar.red {
+  background: linear-gradient(90deg, #3a0000, var(--red));
+  box-shadow: 0 0 10px var(--red);
+}
+.qi-bar.green {
+  background: linear-gradient(90deg, #003a20, var(--green));
+  box-shadow: 0 0 10px var(--green);
+}
+.bar-label {
+  display:flex; justify-content:space-between;
+  font-size:11px; color:var(--text2); letter-spacing:1px;
+  margin-bottom:2px; text-transform:uppercase;
+}
+
+/* HABIT ITEM */
+.habit-item {
+  display:flex; align-items:center; gap:12px;
+  padding: 10px 12px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius:8px;
+  margin-bottom:8px;
+  transition: all 0.3s;
+  cursor:pointer;
+}
+.habit-item:hover { border-color: rgba(201,168,76,0.4); background:rgba(201,168,76,0.05); }
+.habit-item.done { border-color:rgba(0,229,255,0.3); background:rgba(0,229,255,0.05); }
+.habit-item.done .habit-name { color:var(--text2); text-decoration:line-through; }
+
+.talisman {
+  width:28px; height:28px;
+  border:2px solid var(--gold);
+  border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px;
+  transition: all 0.3s;
+  flex-shrink:0;
+  background: rgba(201,168,76,0.05);
+  box-shadow: inset 0 0 8px rgba(201,168,76,0.1);
+}
+.habit-item.done .talisman {
+  border-color: var(--cyan);
+  background: rgba(0,229,255,0.15);
+  box-shadow: 0 0 10px rgba(0,229,255,0.5), inset 0 0 8px rgba(0,229,255,0.2);
+}
+.habit-info { flex:1; }
+.habit-name { font-size:14px; font-weight:600; letter-spacing:0.5px; }
+.habit-meta { font-size:11px; color:var(--text2); }
+.habit-qi { font-size:13px; font-weight:700; color:var(--cyan); letter-spacing:1px; }
+
+/* STATS ROW */
+.stats-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.stat-box {
+  background:rgba(0,0,0,0.4);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px;
+  text-align:center;
+}
+.stat-val { font-family:'Cinzel Decorative',serif; font-size:20px; color:var(--gold); text-shadow:var(--glow-gold); }
+.stat-label { font-size:10px; color:var(--text2); letter-spacing:1.5px; text-transform:uppercase; margin-top:2px; }
+
+/* BUTTONS */
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding: 10px 20px;
+  border-radius:8px;
+  border: 1px solid var(--gold);
+  background: rgba(201,168,76,0.1);
+  color: var(--gold);
+  font-family:'Rajdhani',sans-serif;
+  font-size:14px; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.3s;
+  width:100%;
+}
+.btn:hover { background:rgba(201,168,76,0.2); box-shadow:var(--glow-gold); }
+.btn.cyan { border-color:var(--cyan); color:var(--cyan); background:rgba(0,229,255,0.1); }
+.btn.cyan:hover { box-shadow:var(--glow-cyan); background:rgba(0,229,255,0.2); }
+.btn.red { border-color:var(--red); color:var(--red); background:rgba(255,60,60,0.1); }
+.btn.red:hover { box-shadow:var(--glow-red); }
+.btn.sm { padding:6px 14px; font-size:12px; width:auto; }
+
+/* INPUT */
+.input-group { margin-bottom:12px; }
+.input-label { font-size:12px; color:var(--text2); letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; display:block; }
+input, select, textarea {
+  width:100%;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--border);
+  border-radius:8px;
+  color: var(--text);
+  font-family:'Rajdhani',sans-serif;
+  font-size:14px;
+  padding: 10px 12px;
+  outline:none;
+  transition:border-color 0.3s;
+}
+input:focus, select:focus, textarea:focus { border-color:var(--gold); box-shadow:0 0 10px rgba(201,168,76,0.2); }
+select option { background:#0d0020; }
+
+/* TAGS */
+.tag {
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:4px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.tag.body { background:rgba(255,100,0,0.2); border:1px solid rgba(255,100,0,0.5); color:#ff9955; }
+.tag.mind { background:rgba(139,0,255,0.2); border:1px solid rgba(139,0,255,0.5); color:var(--purple2); }
+.tag.soul { background:rgba(0,229,255,0.2); border:1px solid rgba(0,229,255,0.5); color:var(--cyan); }
+.tag.puri { background:rgba(0,255,136,0.2); border:1px solid rgba(0,255,136,0.5); color:var(--green); }
+.tag.reco { background:rgba(201,168,76,0.2); border:1px solid rgba(201,168,76,0.5); color:var(--gold); }
+
+/* DAO HEART */
+.dao-heart-wrap { text-align:center; }
+.dao-heart {
+  font-size:48px;
+  display:inline-block;
+  filter: drop-shadow(0 0 15px rgba(255,60,60,0.7));
+  transition: all 0.5s;
+  animation: heartbeat 2s infinite;
+}
+.dao-heart.cracked { filter: drop-shadow(0 0 10px rgba(100,0,0,0.5)); animation:none; opacity:0.6; }
+@keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+/* JOURNAL */
+.journal-entry {
+  background:rgba(0,0,0,0.4);
+  border-left: 2px solid var(--gold);
+  border-radius:0 8px 8px 0;
+  padding:12px 14px;
+  margin-bottom:10px;
+  font-family:'Rajdhani',sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  color:var(--text2);
+}
+.journal-date { font-size:11px; color:var(--gold); letter-spacing:1px; margin-bottom:6px; text-transform:uppercase; }
+
+/* BOSS */
+.boss-card {
+  background: rgba(60,0,0,0.4);
+  border:1px solid rgba(255,60,60,0.3);
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  margin-bottom:12px;
+  box-shadow:inset 0 0 40px rgba(255,0,0,0.05);
+}
+.boss-name { font-family:'Cinzel Decorative',serif; font-size:20px; color:var(--red); text-shadow:var(--glow-red); margin:8px 0; }
+.boss-emoji { font-size:60px; display:block; margin:10px 0; filter:drop-shadow(0 0 20px rgba(255,60,60,0.8)); animation:bossFloat 3s ease-in-out infinite; }
+@keyframes bossFloat { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-8px) rotate(2deg)} }
+
+/* TITLE CHIPS */
+.title-chip {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:4px 12px;
+  border:1px solid var(--gold);
+  border-radius:20px;
+  background:rgba(201,168,76,0.1);
+  font-size:12px;
+  color:var(--gold);
+  letter-spacing:1px;
+  margin:3px;
+}
+
+/* MODAL */
+.modal-overlay {
+  display:none;
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.8);
+  z-index:200;
+  align-items:center; justify-content:center;
+  padding:16px;
+  backdrop-filter:blur(5px);
+}
+.modal-overlay.active { display:flex; }
+.modal {
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+  width:100%; max-width:380px;
+  box-shadow: 0 0 60px rgba(139,0,255,0.3);
+  animation: modalIn 0.3s ease;
+}
+@keyframes modalIn { from{transform:scale(0.9) translateY(20px);opacity:0} to{transform:scale(1) translateY(0);opacity:1} }
+.modal h2 { font-family:'Cinzel Decorative',serif; font-size:16px; color:var(--gold); text-shadow:var(--glow-gold); margin-bottom:16px; text-align:center; }
+
+/* ONBOARDING */
+#onboarding {
+  position:fixed; inset:0;
+  background:var(--bg);
+  z-index:500;
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  padding:24px;
+  background-image: radial-gradient(ellipse at center, rgba(139,0,255,0.15) 0%, transparent 70%);
+}
+.onboard-logo { font-family:'Cinzel Decorative',serif; font-size:28px; color:var(--gold); text-shadow:0 0 30px rgba(201,168,76,0.8); text-align:center; margin-bottom:4px; }
+.onboard-sub { font-size:13px; color:var(--text2); letter-spacing:3px; text-transform:uppercase; text-align:center; margin-bottom:32px; }
+
+.path-card {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:all 0.3s;
+  background:rgba(0,0,0,0.3);
+}
+.path-card:hover, .path-card.selected { border-color:var(--gold); background:rgba(201,168,76,0.1); box-shadow:var(--glow-gold); }
+.path-card h3 { font-family:'Cinzel Decorative',serif; font-size:13px; color:var(--gold); margin-bottom:4px; }
+.path-card p { font-size:12px; color:var(--text2); line-height:1.5; }
+
+/* BREAKTHROUGH ANIMATION */
+#breakthrough {
+  display:none;
+  position:fixed; inset:0;
+  z-index:600;
+  background:rgba(0,0,0,0.9);
+  align-items:center; justify-content:center; flex-direction:column;
+  animation:btFlash 0.5s ease;
+}
+#breakthrough.active { display:flex; }
+@keyframes btFlash { 0%{background:rgba(255,215,0,0.8)} 100%{background:rgba(0,0,0,0.9)} }
+.bt-text { font-family:'Cinzel Decorative',serif; font-size:24px; color:var(--gold2); text-shadow:0 0 40px var(--gold); text-align:center; animation:btPulse 1s infinite; margin:16px; }
+@keyframes btPulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.05);opacity:0.8} }
+
+/* CHART */
+.bar-chart { display:flex; align-items:flex-end; gap:4px; height:80px; padding-bottom:4px; }
+.bar-col { flex:1; background:linear-gradient(to top,var(--cyan),rgba(0,229,255,0.4)); border-radius:3px 3px 0 0; min-height:2px; transition:height 0.5s; box-shadow:0 0 6px rgba(0,229,255,0.4); }
+.bar-labels { display:flex; gap:4px; }
+.bar-lbl { flex:1; text-align:center; font-size:9px; color:var(--text2); letter-spacing:0.5px; text-transform:uppercase; }
+
+/* RADAR */
+.radar-wrap { display:flex; justify-content:center; padding:10px 0; }
+canvas#radarCanvas { max-width:200px; }
+
+/* SCROLL */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(201,168,76,0.3); border-radius:2px; }
+
+/* DIVIDER */
+.divider { height:1px; background:var(--border); margin:12px 0; }
+
+/* NOTIFICATION TOAST */
+#toast {
+  position:fixed; top:16px; left:50%; transform:translateX(-50%);
+  background:rgba(20,0,50,0.95);
+  border:1px solid var(--gold);
+  border-radius:8px;
+  padding:10px 20px;
+  font-size:13px;
+  color:var(--gold);
+  z-index:700;
+  display:none;
+  backdrop-filter:blur(10px);
+  box-shadow:var(--glow-gold);
+  text-align:center;
+  max-width:320px;
+  white-space:pre-line;
+}
+
+/* STREAK FLAME */
+.streak-flame { font-size:24px; filter:drop-shadow(0 0 8px orange); animation:flicker 1.5s infinite alternate; }
+@keyframes flicker { 0%{transform:scale(1) rotate(-2deg)} 100%{transform:scale(1.1) rotate(2deg)} }
+
+/* SECTION TITLE */
+.section-title { font-family:'Cinzel Decorative',serif; font-size:12px; color:var(--text2); letter-spacing:2px; text-transform:uppercase; margin:16px 0 8px; }
+
+/* RESPONSIVE */
+@media(max-width:360px) {
+  .onboard-logo { font-size:22px; }
+  .stats-row { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ONBOARDING -->
+<div id="onboarding">
+  <div class="onboard-logo">⚔️ Dao of Discipline</div>
+  <div class="onboard-sub">Your Cultivation Journey Begins</div>
+  
+  <div style="width:100%;max-width:400px">
+    <div class="input-group">
+      <label class="input-label">⚡ Your Cultivator Name</label>
+      <input id="ob-name" type="text" placeholder="Enter your name..." maxlength="30">
+    </div>
+    <div class="input-group">
+      <label class="input-label">🏯 Your Sect Name</label>
+      <input id="ob-sect" type="text" placeholder="e.g. Eternal Flame Sect..." maxlength="40">
+    </div>
+    <label class="input-label" style="margin-bottom:10px">⚡ Choose Your Cultivation Path</label>
+    <div class="path-card selected" onclick="selectPath(this,'warrior')" data-path="warrior">
+      <h3>⚔️ Warrior Path</h3>
+      <p>+25% Qi bonus for Body Cultivation. Forge your mortal shell into something divine.</p>
+    </div>
+    <div class="path-card" onclick="selectPath(this,'scholar')" data-path="scholar">
+      <h3>📚 Scholar Path</h3>
+      <p>+25% Qi bonus for Mind & Soul Cultivation. Wisdom is the sharpest blade.</p>
+    </div>
+    <div class="path-card" onclick="selectPath(this,'balance')" data-path="balance">
+      <h3>☯️ Balance Path</h3>
+      <p>+10% Qi on ALL habits. One missed day/week won't trigger Qi decay.</p>
+    </div>
+    <div style="margin-top:16px">
+      <button class="btn" onclick="startJourney()">⚡ Begin Your Cultivation</button>
+    </div>
+  </div>
+</div>
+
+<!-- BREAKTHROUGH ANIM -->
+<div id="breakthrough">
+  <div style="font-size:80px;animation:btPulse 1s infinite">⚡</div>
+  <div class="bt-text" id="bt-text">TRIBULATION OVERCOME!</div>
+  <div style="font-size:14px;color:var(--text2);letter-spacing:2px" id="bt-sub">Realm Advanced</div>
+  <div style="margin-top:24px"><button class="btn" onclick="document.getElementById('breakthrough').classList.remove('active')">✦ Continue</button></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- MAIN APP -->
+<div class="main" id="app" style="display:none">
+
+  <!-- HOME VIEW -->
+  <div class="view active" id="view-home">
+    <div class="page-header">
+      <div style="font-size:11px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px">✦ Daily Cultivation ✦</div>
+      <h1 id="home-realm-text">Rookie I</h1>
+      <div id="home-date" style="font-size:11px;color:var(--text2);margin-top:4px"></div>
+    </div>
+
+    <!-- User strip -->
+    <div class="card" style="display:flex;align-items:center;gap:12px">
+      <div style="font-size:36px">🧘</div>
+      <div style="flex:1">
+        <div style="font-size:16px;font-weight:700;color:var(--gold)" id="home-username"></div>
+        <div id="home-realm-badge" class="realm-badge" style="margin-top:4px">Rookie I</div>
+      </div>
+      <div style="text-align:right">
+        <div class="streak-flame">🔥</div>
+        <div style="font-size:11px;color:var(--text2)" id="home-streak">0 days</div>
+      </div>
+    </div>
+
+    <!-- Resources -->
+    <div class="card">
+      <div class="card-title">⚡ Spiritual Resources</div>
+      <div class="bar-label"><span>Qi Points</span><span id="qi-val">0</span></div>
+      <div class="qi-bar-wrap"><div class="qi-bar" id="qi-bar" style="width:0%"></div></div>
+      <div class="bar-label" style="margin-top:10px"><span>Soul XP</span><span id="xp-val">0 / 500</span></div>
+      <div class="qi-bar-wrap"><div class="qi-bar gold" id="xp-bar" style="width:0%"></div></div>
+      <div class="bar-label" style="margin-top:10px"><span>Dao Heart</span><span id="dao-val">50%</span></div>
+      <div class="qi-bar-wrap"><div class="qi-bar green" id="dao-bar" style="width:50%"></div></div>
+    </div>
+
+    <!-- Today's Qi -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-val" id="today-qi">0</div>
+        <div class="stat-label">⚡ Qi Today</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="today-done">0/0</div>
+        <div class="stat-label">✓ Habits Done</div>
+      </div>
+    </div>
+
+    <!-- Tribulation Banner -->
+    <div id="trib-banner" class="card" style="display:none;border-color:var(--red);background:rgba(60,0,0,0.4)">
+      <div class="card-title" style="color:var(--red)">⚡ TRIBULATION ACTIVE</div>
+      <div id="trib-info" style="font-size:13px;color:var(--text2);line-height:1.6"></div>
+    </div>
+
+    <!-- Perfect day buff -->
+    <div id="enlightened-banner" class="card" style="display:none;border-color:var(--gold2);background:rgba(60,50,0,0.4)">
+      <div style="text-align:center;color:var(--gold2);font-family:'Cinzel Decorative',serif;font-size:13px">✨ ENLIGHTENED STATE ✨</div>
+      <div style="text-align:center;font-size:12px;color:var(--text2);margin-top:4px">2x Qi bonus active today!</div>
+    </div>
+
+    <!-- Habits -->
+    <div class="section-title">📋 Quest Board</div>
+    <div id="habit-list"></div>
+    <button class="btn cyan" onclick="openAddHabit()" style="margin-top:4px">+ Add Custom Habit</button>
+  </div>
+
+  <!-- PROFILE VIEW -->
+  <div class="view" id="view-profile">
+    <div class="page-header"><h1>⚔️ Cultivator Profile</h1></div>
+
+    <div class="card" style="text-align:center">
+      <div style="font-size:64px;margin-bottom:8px">🧘</div>
+      <div style="font-family:'Cinzel Decorative',serif;font-size:18px;color:var(--gold)" id="prof-name"></div>
+      <div id="prof-realm" class="realm-badge" style="margin:8px 0">Rookie I</div>
+      <div style="font-size:12px;color:var(--text2)" id="prof-sect"></div>
+      <div id="prof-path" class="tag soul" style="margin-top:6px"></div>
+    </div>
+
+    <!-- Dao Heart -->
+    <div class="card">
+      <div class="card-title">💗 Dao Heart</div>
+      <div class="dao-heart-wrap">
+        <span class="dao-heart" id="dao-heart-icon">❤️</span>
+        <div style="font-size:24px;font-weight:700;color:var(--red)" id="dao-heart-pct">50%</div>
+        <div style="font-size:12px;color:var(--text2)" id="dao-heart-status">Balanced State</div>
+      </div>
+    </div>
+
+    <!-- Sect -->
+    <div class="card">
+      <div class="card-title">🏯 Sect Status</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:14px;font-weight:700" id="sect-name-disp"></div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px" id="sect-rank"></div>
+        </div>
+        <div>
+          <div style="font-size:20px;font-weight:700;color:var(--gold)" id="sect-prestige"></div>
+          <div style="font-size:10px;color:var(--text2)">Prestige</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Titles -->
+    <div class="card">
+      <div class="card-title">🎖️ Titles Earned</div>
+      <div id="titles-list"><div style="font-size:13px;color:var(--text2)">No titles yet. Keep cultivating...</div></div>
+    </div>
+
+    <!-- Artifacts -->
+    <div class="card">
+      <div class="card-title">💎 Artifacts</div>
+      <div id="artifacts-list" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    </div>
+
+    <!-- Realm Progress -->
+    <div class="card">
+      <div class="card-title">📊 Realm Progression</div>
+      <div id="realm-progress-list" style="font-size:12px;color:var(--text2);line-height:2"></div>
+    </div>
+  </div>
+
+  <!-- JOURNAL VIEW -->
+  <div class="view" id="view-journal">
+    <div class="page-header"><h1>📜 Cultivation Journal</h1></div>
+    <div id="journal-entries"><div style="text-align:center;color:var(--text2);padding:40px;font-size:14px">Complete habits to generate journal entries...</div></div>
+  </div>
+
+  <!-- STATS VIEW -->
+  <div class="view" id="view-stats">
+    <div class="page-header"><h1>📊 Stats Dashboard</h1></div>
+    
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val" id="stat-total-qi">0</div><div class="stat-label">Total Qi</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-total-habits">0</div><div class="stat-label">Habits Done</div></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val" id="stat-longest">0</div><div class="stat-label">Best Streak</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-perfect">0</div><div class="stat-label">Perfect Days</div></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val" id="stat-boss-win">0</div><div class="stat-label">Boss Wins</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-boss-lose">0</div><div class="stat-label">Boss Losses</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📈 Weekly Qi (Last 7 Days)</div>
+      <div class="bar-chart" id="weekly-chart"></div>
+      <div class="bar-labels" id="weekly-labels"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 Category Breakdown</div>
+      <canvas id="radarCanvas" width="200" height="200"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⏱️ Time at Each Realm</div>
+      <div id="realm-time-list" style="font-size:13px;color:var(--text2);line-height:2"></div>
+    </div>
+  </div>
+
+  <!-- BOSS VIEW -->
+  <div class="view" id="view-boss">
+    <div class="page-header"><h1>👹 Boss Encounter</h1></div>
+    <div id="boss-content"></div>
+  </div>
+
+  <!-- SETTINGS VIEW -->
+  <div class="view" id="view-settings">
+    <div class="page-header"><h1>⚙️ Settings</h1></div>
+    
+    <div class="card">
+      <div class="card-title">🧘 Cultivator Info</div>
+      <div class="input-group">
+        <label class="input-label">Your Name</label>
+        <input id="set-name" type="text">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Sect Name</label>
+        <input id="set-sect" type="text">
+      </div>
+      <button class="btn" onclick="saveSettings()">Save Changes</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚡ Cultivation Path</div>
+      <select id="set-path">
+        <option value="warrior">⚔️ Warrior Path (+25% Body Qi)</option>
+        <option value="scholar">📚 Scholar Path (+25% Mind/Soul Qi)</option>
+        <option value="balance">☯️ Balance Path (+10% All + Decay Shield)</option>
+      </select>
+      <div style="margin-top:10px">
+        <button class="btn" onclick="savePath()">Change Path</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💾 Data Management</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm cyan" onclick="exportData()">📤 Export JSON</button>
+        <button class="btn sm" onclick="document.getElementById('import-file').click()">📥 Import JSON</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--red)">⚠️ Danger Zone</div>
+      <button class="btn red" onclick="resetConfirm()">🗑️ Reset All Data</button>
+    </div>
+
+    <div style="text-align:center;padding:16px;font-size:11px;color:rgba(255,255,255,0.2)">
+      ⚔️ Dao of Discipline v1.0 — Your path is yours alone
+    </div>
+  </div>
+
+</div>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar" style="display:none">
+  <button class="nav-btn active" onclick="showView('home',this)"><span class="icon">🏠</span>Home</button>
+  <button class="nav-btn" onclick="showView('profile',this)"><span class="icon">🧘</span>Profile</button>
+  <button class="nav-btn" onclick="showView('journal',this)"><span class="icon">📜</span>Journal</button>
+  <button class="nav-btn" onclick="showView('stats',this)"><span class="icon">📊</span>Stats</button>
+  <button class="nav-btn" onclick="showView('boss',this)"><span class="icon">👹</span>Boss</button>
+  <button class="nav-btn" onclick="showView('settings',this)"><span class="icon">⚙️</span>Settings</button>
+</nav>
+
+<!-- ADD HABIT MODAL -->
+<div class="modal-overlay" id="add-habit-modal">
+  <div class="modal">
+    <h2>⚡ New Habit Seal</h2>
+    <div class="input-group">
+      <label class="input-label">Habit Name</label>
+      <input id="ah-name" type="text" placeholder="e.g. Evening run...">
+    </div>
+    <div class="input-group">
+      <label class="input-label">Qi Value</label>
+      <input id="ah-qi" type="number" placeholder="e.g. 30" min="5" max="100">
+    </div>
+    <div class="input-group">
+      <label class="input-label">Category</label>
+      <select id="ah-cat">
+        <option value="body">Body Cultivation</option>
+        <option value="mind">Mind Cultivation</option>
+        <option value="soul">Soul Cultivation</option>
+        <option value="puri">Purification</option>
+        <option value="reco">Recovery Dao</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn" onclick="addCustomHabit()">⚡ Seal It</button>
+      <button class="btn red sm" onclick="closeModal('add-habit-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// DATA MODEL
+// ═══════════════════════════════════════
+const REALMS = [
+  {name:"Rookie",     tier:"Mortal",  stages:3, xpPerStage:500},
+  {name:"Intermediate",tier:"Mortal", stages:3, xpPerStage:1200},
+  {name:"Master",     tier:"Mortal",  stages:3, xpPerStage:2500},
+  {name:"Lord",       tier:"Earth",   stages:3, xpPerStage:5000},
+  {name:"Star",       tier:"Earth",   stages:3, xpPerStage:9000},
+  {name:"Lower God",  tier:"Heaven",  stages:3, xpPerStage:15000},
+  {name:"Middle God", tier:"Heaven",  stages:3, xpPerStage:25000},
+  {name:"Upper God",  tier:"Heaven",  stages:3, xpPerStage:40000},
+  {name:"Higher Being",tier:"Beyond", stages:3, xpPerStage:70000},
+  {name:"Ancient One",tier:"Beyond",  stages:3, xpPerStage:120000},
+  {name:"Dao Sovereign",tier:"Eternal",stages:1,xpPerStage:Infinity}
+];
+
+const ROMAN = ["","I","II","III"];
+
+const TIER_COLORS = {
+  Mortal:"gold", Earth:"gold", Heaven:"cyan", Beyond:"purple", Eternal:"purple"
+};
+
+const DEFAULT_HABITS = [
+  {id:"h1",name:"Morning Workout",qi:50,cat:"body",icon:"💪",default:true},
+  {id:"h2",name:"Meditation",qi:40,cat:"mind",icon:"🧘",default:true},
+  {id:"h3",name:"Reading / Study",qi:35,cat:"soul",icon:"📚",default:true},
+  {id:"h4",name:"Drink 2L Water",qi:20,cat:"body",icon:"💧",default:true},
+  {id:"h5",name:"Sleep 7-8 hrs",qi:30,cat:"reco",icon:"😴",default:true},
+  {id:"h6",name:"Cold Shower",qi:25,cat:"body",icon:"🚿",default:true},
+  {id:"h7",name:"No Junk Food",qi:30,cat:"puri",icon:"🥗",default:true},
+  {id:"h8",name:"Skill Practice",qi:40,cat:"soul",icon:"⚒️",default:true}
+];
+
+const CAT_NAMES = {body:"Body Cultivation",mind:"Mind Cultivation",soul:"Soul Cultivation",puri:"Purification",reco:"Recovery Dao"};
+
+const PATH_BONUS = {warrior:{body:0.25},scholar:{mind:0.25,soul:0.25},balance:{all:0.10}};
+
+const TRIBULATIONS = {
+  0:{req:"Complete 3+ habits per day for 7 days"},
+  3:{req:"Complete ALL habits every day for 7 days"},
+  7:{req:"Perfect habits for 30 consecutive days"},
+  9:{req:"Perfect habits for 60 consecutive days — The Ultimate Trial"}
+};
+
+const TITLES_DEF = [
+  {id:"iron_body",name:"Iron Body",emoji:"💪",desc:"30-day workout streak",check:s=>s.habits["h1"]?.streak>=30},
+  {id:"undying",name:"Undying Will",emoji:"🔥",desc:"Passed Tribulation after failing",check:s=>s.tribulation?.passedAfterFail},
+  {id:"void",name:"Void Cultivator",emoji:"🌌",desc:"7 perfect days",check:s=>s.stats.perfectDays>=7},
+  {id:"enlightened",name:"Enlightened One",emoji:"✨",desc:"100 meditation sessions",check:s=>(s.habits["h2"]?.totalDone||0)>=100},
+  {id:"tempest",name:"Tempest Walker",emoji:"⚡",desc:"Logged before 6am, 10 times",check:s=>s.stats.earlyMornings>=10},
+  {id:"purified",name:"Purified Soul",emoji:"🌿",desc:"30-day no junk food streak",check:s=>s.habits["h7"]?.streak>=30},
+  {id:"scholar200",name:"Ancient Scholar",emoji:"📜",desc:"200 study sessions",check:s=>(s.habits["h3"]?.totalDone||0)>=200}
+];
+
+const ARTIFACTS = {
+  2:{emoji:"🗡️",name:"Iron Sword",desc:"Unlocked at Master I"},
+  3:{emoji:"📿",name:"Jade Bead",desc:"Unlocked at Lord I"},
+  5:{emoji:"👁️",name:"Heaven Eye",desc:"Unlocked at Lower God I"},
+  7:{emoji:"🌀",name:"Void Core",desc:"Unlocked at Upper God I"},
+  8:{emoji:"💎",name:"Ancient Crystal",desc:"Unlocked at Higher Being I"},
+  10:{emoji:"⭐",name:"Star of Eternity",desc:"Unlocked at Dao Sovereign"}
+};
+
+const SECT_RANKS = ["Outer Disciple","Inner Disciple","Core Disciple","Elder","Grand Elder","Sect Master","Ancestor"];
+
+const BOSSES = [
+  {name:"Sloth Demon",emoji:"😴",desc:"Born of missed days and broken streaks",hp:800,reward:300},
+  {name:"Gluttony Wraith",emoji:"👻",desc:"Feeds on unfulfilled purification vows",hp:1000,reward:400},
+  {name:"Void Specter",emoji:"💀",desc:"An ancient evil of pure entropy",hp:1200,reward:500},
+  {name:"Iron Procrastinator",emoji:"🪨",desc:"The heaviest burden a cultivator carries",hp:900,reward:350},
+  {name:"Shadow of Doubt",emoji:"🌑",desc:"The darkness within every cultivator's heart",hp:1100,reward:450}
+];
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let S = {};
+
+function defaultState(name,sect,path) {
+  const today = dateStr();
+  return {
+    name, sect, path,
+    qi: 0,
+    soulXP: 0,
+    realmIdx: 0,
+    stage: 1,
+    daoHeart: 50,
+    streak: 0,
+    longestStreak: 0,
+    lastLogin: "",
+    habits: initHabits(),
+    completedToday: [],
+    customHabits: [],
+    journal: [],
+    tribulation: null,
+    enlightenedState: false,
+    perfectDaysRow: 0,
+    stats: {totalQi:0,totalHabits:0,perfectDays:0,earlyMornings:0,bossWins:0,bossLosses:0,weeklyQi:Array(7).fill(0),realmTime:{}},
+    titles: [],
+    boss: null,
+    bossWeekStart: today,
+    bossHabitsDone: 0,
+    createdAt: today
+  };
+}
+
+function initHabits() {
+  const h = {};
+  DEFAULT_HABITS.forEach(d => {
+    h[d.id] = {streak:0, totalDone:0, lastDone:""};
+  });
+  return h;
+}
+
+function save() { localStorage.setItem("dao_state", JSON.stringify(S)); }
+function load() {
+  const raw = localStorage.getItem("dao_state");
+  if(raw) { S = JSON.parse(raw); return true; }
+  return false;
+}
+
+// ═══════════════════════════════════════
+// DATE HELPERS
+// ═══════════════════════════════════════
+function dateStr(d = new Date()) {
+  return d.toISOString().split("T")[0];
+}
+function daysDiff(a,b) {
+  return Math.round((new Date(b) - new Date(a)) / 86400000);
+}
+function todayLabel() {
+  return new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+}
+function weekDays() {
+  const days=[]; const d=new Date();
+  for(let i=6;i>=0;i--){const x=new Date(d); x.setDate(d.getDate()-i); days.push(x); }
+  return days;
+}
+
+// ═══════════════════════════════════════
+// ONBOARDING
+// ═══════════════════════════════════════
+let selectedPath = "warrior";
+function selectPath(el, path) {
+  document.querySelectorAll(".path-card").forEach(e=>e.classList.remove("selected"));
+  el.classList.add("selected");
+  selectedPath = path;
+}
+
+function startJourney() {
+  const name = document.getElementById("ob-name").value.trim() || "Cultivator";
+  const sect = document.getElementById("ob-sect").value.trim() || "Eternal Flame Sect";
+  S = defaultState(name, sect, selectedPath);
+  S.lastLogin = dateStr();
+  save();
+  launchApp();
+}
+
+// ═══════════════════════════════════════
+// APP INIT
+// ═══════════════════════════════════════
+function launchApp() {
+  document.getElementById("onboarding").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("navbar").style.display = "flex";
+  dailyReset();
+  renderAll();
+}
+
+function dailyReset() {
+  const today = dateStr();
+  if(S.lastLogin === today) return;
+
+  // Check missed day
+  if(S.lastLogin) {
+    const missed = daysDiff(S.lastLogin, today);
+    if(missed > 1 || (missed === 1 && S.completedToday.length === 0)) {
+      // Qi decay
+      const canSkip = S.path === "balance" && (S.stats.weeklyMissed || 0) === 0;
+      if(!canSkip) {
+        S.qi = Math.floor(S.qi * 0.9);
+        S.daoHeart = Math.max(0, S.daoHeart - 10);
+        if(S.streak > 0) S.streak = 0;
+      } else {
+        S.stats.weeklyMissed = 1;
+      }
+    } else if(missed === 1) {
+      // Yesterday was logged, check if perfect
+      const allHabits = allHabitsList();
+      if(S.completedToday.length >= allHabits.length) {
+        S.perfectDaysRow = (S.perfectDaysRow||0) + 1;
+        S.stats.perfectDays++;
+        if(S.perfectDaysRow >= 3) S.enlightenedState = true;
+      } else {
+        S.perfectDaysRow = 0;
+        S.enlightenedState = false;
+      }
+      // Streak update
+      if(S.completedToday.length > 0) {
+        S.streak++;
+        if(S.streak > S.longestStreak) S.longestStreak = S.streak;
+      }
+      // Convert Qi to Soul XP
+      const mult = S.streak >= 7 ? 1.5 : 1.0;
+      const todayQi = S.completedToday.reduce((a,id) => a + getHabitQiVal(id), 0);
+      S.soulXP += Math.floor(todayQi * mult * 0.1);
+      checkLevelUp();
+    }
+  }
+
+  // Reset daily
+  S.completedToday = [];
+  S.lastLogin = today;
+
+  // Weekly boss reset
+  if(daysDiff(S.bossWeekStart, today) >= 7) {
+    resolveBoss();
+    spawnBoss();
+  }
+
+  // Weekly missed reset for balance
+  if(new Date(today).getDay() === 1) S.stats.weeklyMissed = 0;
+
+  checkTitles();
+  save();
+}
+
+// ═══════════════════════════════════════
+// HABITS
+// ═══════════════════════════════════════
+function allHabitsList() {
+  return [...DEFAULT_HABITS, ...(S.customHabits||[])];
+}
+
+function getHabitQiVal(id) {
+  const h = allHabitsList().find(x=>x.id===id);
+  if(!h) return 0;
+  let qi = h.qi;
+  const path = S.path;
+  if(path === "warrior" && h.cat === "body") qi = Math.floor(qi * 1.25);
+  if(path === "scholar" && (h.cat === "mind"||h.cat === "soul")) qi = Math.floor(qi * 1.25);
+  if(path === "balance") qi = Math.floor(qi * 1.10);
+  if(S.enlightenedState) qi = Math.floor(qi * 2);
+  if(S.daoHeart >= 100) qi = Math.floor(qi * 1.15);
+  if(S.daoHeart <= 0) qi = Math.floor(qi * 0.5);
+  return qi;
+}
+
+function renderHabits() {
+  const list = document.getElementById("habit-list");
+  const habits = allHabitsList();
+  list.innerHTML = habits.map(h => {
+    const done = S.completedToday.includes(h.id);
+    const qi = getHabitQiVal(h.id);
+    const catClass = h.cat;
+    return `<div class="habit-item ${done?"done":""}" onclick="toggleHabit('${h.id}')">
+      <div class="talisman">${done ? "✓" : h.icon||"⚡"}</div>
+      <div class="habit-info">
+        <div class="habit-name">${h.name}</div>
+        <div class="habit-meta"><span class="tag ${catClass}">${CAT_NAMES[h.cat]}</span></div>
+      </div>
+      <div class="habit-qi">+${qi} Qi</div>
+      ${!h.default ? `<button onclick="removeHabit(event,'${h.id}')" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:16px;padding:4px">✕</button>` : ""}
+    </div>`;
+  }).join("");
+}
+
+function toggleHabit(id) {
+  const today = dateStr();
+  const wasCompleted = S.completedToday.includes(id);
+  
+  if(!wasCompleted) {
+    S.completedToday.push(id);
+    const qi = getHabitQiVal(id);
+    S.qi += qi;
+    if(S.qi > 9999) S.qi = 9999;
+    S.stats.totalQi += qi;
+    S.stats.totalHabits++;
+    S.daoHeart = Math.min(100, S.daoHeart + 2);
+    S.bossHabitsDone++;
+
+    // Update habit streak
+    if(!S.habits[id]) S.habits[id] = {streak:0,totalDone:0,lastDone:""};
+    const hs = S.habits[id];
+    if(daysDiff(hs.lastDone, today) === 1) hs.streak++;
+    else hs.streak = 1;
+    hs.lastDone = today;
+    hs.totalDone++;
+
+    // Early morning check
+    const hr = new Date().getHours();
+    if(hr < 6) S.stats.earlyMornings = (S.stats.earlyMornings||0) + 1;
+
+    // Perfect day check
+    const all = allHabitsList();
+    if(S.completedToday.length === all.length) {
+      S.qi += 100; S.stats.totalQi += 100;
+      showToast("✨ PERFECT DAY!\n+100 Bonus Qi!");
+    }
+
+    // Convert some qi to soulXP in real time (small)
+    S.soulXP += Math.floor(qi * 0.05);
+    checkLevelUp();
+    checkTribulation();
+
+  } else {
+    S.completedToday = S.completedToday.filter(x=>x!==id);
+    const qi = getHabitQiVal(id);
+    S.qi = Math.max(0, S.qi - qi);
+    S.stats.totalQi = Math.max(0, S.stats.totalQi - qi);
+    S.stats.totalHabits = Math.max(0, S.stats.totalHabits - 1);
+    S.daoHeart = Math.max(0, S.daoHeart - 2);
+    S.bossHabitsDone = Math.max(0, S.bossHabitsDone - 1);
+  }
+
+  // Update weekly qi
+  updateWeeklyQi();
+  checkTitles();
+  save();
+  renderAll();
+}
+
+function removeHabit(e, id) {
+  e.stopPropagation();
+  S.customHabits = S.customHabits.filter(h=>h.id!==id);
+  S.completedToday = S.completedToday.filter(x=>x!==id);
+  save();
+  renderHabits();
+}
+
+function updateWeeklyQi() {
+  const dow = new Date().getDay();
+  if(!S.stats.weeklyQi) S.stats.weeklyQi = Array(7).fill(0);
+  const dayQi = S.completedToday.reduce((a,id)=>a+getHabitQiVal(id),0);
+  S.stats.weeklyQi[dow] = dayQi;
+}
+
+// ═══════════════════════════════════════
+// LEVEL UP
+// ═══════════════════════════════════════
+function getCurrentRealmXpNeeded() {
+  return REALMS[S.realmIdx].xpPerStage;
+}
+
+function checkLevelUp() {
+  if(S.realmIdx >= REALMS.length-1) return;
+  const needed = getCurrentRealmXpNeeded();
+  if(S.soulXP >= needed) {
+    if(S.stage < REALMS[S.realmIdx].stages) {
+      S.stage++;
+      S.soulXP = 0;
+      showBreakthrough(`STAGE ADVANCED!`, `${REALMS[S.realmIdx].name} ${ROMAN[S.stage]}`);
+    } else if(!S.tribulation) {
+      triggerTribulation();
+    }
+  }
+}
+
+function triggerTribulation() {
+  const ri = S.realmIdx;
+  const tribKey = Object.keys(TRIBULATIONS).reverse().find(k=>ri>=parseInt(k))||0;
+  const trib = TRIBULATIONS[tribKey];
+  S.tribulation = {
+    startDate: dateStr(),
+    daysRequired: ri >= 9 ? 60 : ri >= 7 ? 30 : 7,
+    daysCompleted: 0,
+    failed: false,
+    req: trib.req
+  };
+  showToast(`⚡ TRIBULATION BEGINS!\n${trib.req}`);
+  save();
+}
+
+function checkTribulation() {
+  if(!S.tribulation) return;
+  const t = S.tribulation;
+  const all = allHabitsList();
+  const ri = S.realmIdx;
+
+  let todayPass = false;
+  if(ri >= 7 || ri >= 3) {
+    todayPass = S.completedToday.length >= all.length;
+  } else {
+    todayPass = S.completedToday.length >= 3;
+  }
+
+  if(todayPass) {
+    t.daysCompleted++;
+    if(t.daysCompleted >= t.daysRequired) {
+      // Pass!
+      const prevFailed = t.failed;
+      S.tribulation = null;
+      if(prevFailed) S.tribulation = null;
+      if(prevFailed && S.tribulation?.passedAfterFail !== undefined) S.tribulation.passedAfterFail = true;
+      advanceRealm(prevFailed);
+    }
+  }
+}
+
+function advanceRealm(afterFail) {
+  S.realmIdx++;
+  S.stage = 1;
+  S.soulXP = 0;
+  if(afterFail && S.tribulation) S.tribulation = {passedAfterFail:true};
+  else S.tribulation = null;
+  showBreakthrough("⚡ TRIBULATION OVERCOME!", `${REALMS[S.realmIdx].name} I — Realm Awakened`);
+  save();
+}
+
+function showBreakthrough(title, sub) {
+  document.getElementById("bt-text").textContent = title;
+  document.getElementById("bt-sub").textContent = sub;
+  document.getElementById("breakthrough").classList.add("active");
+}
+
+// ═══════════════════════════════════════
+// BOSS
+// ═══════════════════════════════════════
+function spawnBoss() {
+  const b = BOSSES[Math.floor(Math.random()*BOSSES.length)];
+  const ri = S.realmIdx;
+  const hp = b.hp + ri * 100;
+  S.boss = {...b, hp, maxHp:hp, dmgDone:0};
+  S.bossWeekStart = dateStr();
+  S.bossHabitsDone = 0;
+  save();
+}
+
+function resolveBoss() {
+  if(!S.boss) return;
+  const dmg = S.bossHabitsDone * 50;
+  if(dmg >= S.boss.hp) {
+    S.stats.bossWins++;
+    S.qi += S.boss.reward;
+    showToast(`🏆 BOSS DEFEATED!\n+${S.boss.reward} Qi Reward!`);
+  } else {
+    S.stats.bossLosses++;
+    S.qi = Math.max(0, S.qi - 100);
+    showToast(`💀 Boss escaped!\n-100 Qi penalty`);
+  }
+  S.boss = null;
+}
+
+function renderBoss() {
+  const el = document.getElementById("boss-content");
+  if(!S.boss) {
+    el.innerHTML = `<div class="card" style="text-align:center;padding:40px">
+      <div style="font-size:40px;margin-bottom:12px">🕊️</div>
+      <div style="font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--text2)">No Boss This Week</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:8px">The heavens are at peace... for now.</div>
+    </div>`;
+    return;
+  }
+  const b = S.boss;
+  const dmg = S.bossHabitsDone * 50;
+  const remaining = Math.max(0, b.hp - dmg);
+  const pct = Math.min(100, (dmg/b.hp)*100);
+  const daysLeft = 7 - daysDiff(S.bossWeekStart, dateStr());
+
+  el.innerHTML = `
+    <div class="boss-card">
+      <div style="font-size:12px;color:var(--red);letter-spacing:2px;text-transform:uppercase">Weekly Demonic Encounter</div>
+      <span class="boss-emoji">${b.emoji}</span>
+      <div class="boss-name">${b.name}</div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:12px">${b.desc}</div>
+      <div class="bar-label"><span style="color:var(--red)">Beast HP</span><span>${remaining} / ${b.hp}</span></div>
+      <div class="qi-bar-wrap"><div class="qi-bar red" style="width:${100-pct}%"></div></div>
+      <div style="margin-top:10px">
+        <div class="bar-label"><span style="color:var(--cyan)">Damage Dealt</span><span>${dmg}</span></div>
+        <div class="qi-bar-wrap"><div class="qi-bar" style="width:${pct}%"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚔️ Battle Info</div>
+      <div style="font-size:13px;color:var(--text2);line-height:2">
+        <div>📅 Days remaining: <span style="color:var(--gold)">${Math.max(0,daysLeft)}</span></div>
+        <div>⚔️ Habits dealt: <span style="color:var(--cyan)">${S.bossHabitsDone} habits × 50 = ${dmg} dmg</span></div>
+        <div>🏆 Reward if defeated: <span style="color:var(--gold)">+${b.reward} Qi</span></div>
+        <div>💀 Penalty if failed: <span style="color:var(--red)">-100 Qi</span></div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text2)">Each habit you complete deals 50 damage. Keep cultivating to defeat this beast!</div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════
+// TITLES
+// ═══════════════════════════════════════
+function checkTitles() {
+  if(!S.titles) S.titles = [];
+  TITLES_DEF.forEach(t => {
+    if(!S.titles.includes(t.id) && t.check(S)) {
+      S.titles.push(t.id);
+      showToast(`🎖️ Title Earned!\n"${t.name}"`);
+    }
+  });
+}
+
+// ═══════════════════════════════════════
+// JOURNAL
+// ═══════════════════════════════════════
+function generateJournalEntry() {
+  const realm = REALMS[S.realmIdx];
+  const stage = ROMAN[S.stage];
+  const next = S.stage < realm.stages ? `${realm.name} ${ROMAN[S.stage+1]}` : (REALMS[S.realmIdx+1]?.name + " I" || "the Eternal Dao");
+  const qi = S.completedToday.reduce((a,id)=>a+getHabitQiVal(id),0);
+  const hr = new Date().getHours();
+  const timeDesc = hr < 6 ? "before the break of dawn" : hr < 12 ? "in the early morning hours" : hr < 18 ? "in the afternoon sun" : "under the night sky";
+
+  const phrases = [
+    `The cultivator's meridians trembled as ${qi} Qi surged through their body.`,
+    `Ancient scrolls say that only the persistent reach the summit — today, the path grew shorter.`,
+    `Each completed seal strengthened the connection between mortal flesh and eternal Dao.`,
+    `The heavens watched in silence as discipline carved its mark upon the soul.`
+  ];
+  const phrase = phrases[Math.floor(Math.random()*phrases.length)];
+
+  return {
+    date: dateStr(),
+    text: `On this day, ${timeDesc}, the cultivator of the <strong>${S.sect}</strong> arose to face their trials. ${phrase} The Qi meter surged by <strong>${qi} points</strong>, and the Soul trembled with growing refinement. The path to <em>${next}</em> grows ever clearer. Realm: <strong>${realm.name} ${stage}</strong> — Dao Heart: <strong>${S.daoHeart}%</strong>.`
+  };
+}
+
+function renderJournal() {
+  const el = document.getElementById("journal-entries");
+  if(!S.journal || S.journal.length === 0) {
+    el.innerHTML = `<div style="text-align:center;color:var(--text2);padding:40px;font-size:14px">Complete habits to generate journal entries...</div>`;
+    return;
+  }
+  el.innerHTML = [...S.journal].reverse().map(j => `
+    <div class="journal-entry">
+      <div class="journal-date">📜 ${j.date}</div>
+      <div>${j.text}</div>
+    </div>`).join("");
+}
+
+// ═══════════════════════════════════════
+// STATS
+// ═══════════════════════════════════════
+function renderStats() {
+  document.getElementById("stat-total-qi").textContent = (S.stats.totalQi||0).toLocaleString();
+  document.getElementById("stat-total-habits").textContent = (S.stats.totalHabits||0).toLocaleString();
+  document.getElementById("stat-longest").textContent = (S.longestStreak||0);
+  document.getElementById("stat-perfect").textContent = (S.stats.perfectDays||0);
+  document.getElementById("stat-boss-win").textContent = (S.stats.bossWins||0);
+  document.getElementById("stat-boss-lose").textContent = (S.stats.bossLosses||0);
+
+  // Weekly chart
+  const wq = S.stats.weeklyQi||Array(7).fill(0);
+  const max = Math.max(...wq,1);
+  const days7 = weekDays();
+  const chartEl = document.getElementById("weekly-chart");
+  const lblEl = document.getElementById("weekly-labels");
+  chartEl.innerHTML = wq.map(v=>`<div class="bar-col" style="height:${Math.max(4,Math.round((v/max)*76))}px" title="${v} Qi"></div>`).join("");
+  lblEl.innerHTML = days7.map(d=>`<div class="bar-lbl">${d.toLocaleDateString("en",{weekday:"narrow"})}</div>`).join("");
+
+  // Realm time
+  const rtEl = document.getElementById("realm-time-list");
+  const rt = S.stats.realmTime||{};
+  rtEl.innerHTML = REALMS.map((r,i)=>{
+    const days = rt[i] !== undefined ? rt[i] : (i===S.realmIdx ? daysDiff(S.createdAt||dateStr(), dateStr()) : 0);
+    return `<div style="display:flex;justify-content:space-between"><span>${r.name}</span><span style="color:var(--gold)">${days} days</span></div>`;
+  }).join("");
+
+  drawRadar();
+}
+
+function drawRadar() {
+  const canvas = document.getElementById("radarCanvas");
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const cx=100,cy=100,r=70;
+  const cats = ["body","mind","soul","puri","reco"];
+  const labels = ["Body","Mind","Soul","Purity","Recovery"];
+  
+  // Count completions by category
+  const counts = {};
+  cats.forEach(c=>counts[c]=0);
+  allHabitsList().forEach(h=>{
+    if(S.habits[h.id]) counts[h.cat] = (counts[h.cat]||0) + (S.habits[h.id].totalDone||0);
+  });
+  const maxVal = Math.max(...Object.values(counts), 1);
+
+  ctx.clearRect(0,0,200,200);
+  
+  // Grid
+  for(let lv=1;lv<=3;lv++){
+    ctx.beginPath();
+    cats.forEach((_,i)=>{
+      const angle=(i/cats.length)*Math.PI*2 - Math.PI/2;
+      const x=cx+Math.cos(angle)*r*(lv/3);
+      const y=cy+Math.sin(angle)*r*(lv/3);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    });
+    ctx.closePath();
+    ctx.strokeStyle="rgba(201,168,76,0.2)";
+    ctx.lineWidth=1;
+    ctx.stroke();
+  }
+
+  // Lines from center
+  cats.forEach((_,i)=>{
+    const angle=(i/cats.length)*Math.PI*2-Math.PI/2;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+Math.cos(angle)*r,cy+Math.sin(angle)*r);
+    ctx.strokeStyle="rgba(201,168,76,0.15)";
+    ctx.stroke();
+  });
+
+  // Data
+  ctx.beginPath();
+  cats.forEach((c,i)=>{
+    const angle=(i/cats.length)*Math.PI*2-Math.PI/2;
+    const val=r*(counts[c]/maxVal);
+    const x=cx+Math.cos(angle)*val;
+    const y=cy+Math.sin(angle)*val;
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle="rgba(0,229,255,0.2)";
+  ctx.fill();
+  ctx.strokeStyle="rgba(0,229,255,0.8)";
+  ctx.lineWidth=2;
+  ctx.stroke();
+
+  // Labels
+  ctx.fillStyle="rgba(232,223,200,0.8)";
+  ctx.font="bold 10px Rajdhani";
+  ctx.textAlign="center";
+  cats.forEach((_,i)=>{
+    const angle=(i/cats.length)*Math.PI*2-Math.PI/2;
+    const x=cx+Math.cos(angle)*(r+16);
+    const y=cy+Math.sin(angle)*(r+16);
+    ctx.fillText(labels[i],x,y+4);
+  });
+}
+
+// ═══════════════════════════════════════
+// RENDER ALL
+// ═══════════════════════════════════════
+function renderAll() {
+  const realm = REALMS[S.realmIdx];
+  const stage = ROMAN[S.stage];
+  const realmLabel = `${realm.name} ${stage}`;
+  const tierColor = TIER_COLORS[realm.tier] || "gold";
+
+  // Home
+  document.getElementById("home-realm-text").textContent = realmLabel;
+  document.getElementById("home-username").textContent = S.name || "Cultivator";
+  document.getElementById("home-realm-badge").textContent = realmLabel;
+  document.getElementById("home-realm-badge").className = `realm-badge ${tierColor}`;
+  document.getElementById("home-streak").textContent = `${S.streak} day streak`;
+  document.getElementById("home-date").textContent = todayLabel();
+
+  // Qi bar (max 9999)
+  document.getElementById("qi-val").textContent = Math.floor(S.qi);
+  document.getElementById("qi-bar").style.width = Math.min(100,(S.qi/9999)*100)+"%";
+
+  // XP bar
+  const xpNeeded = getCurrentRealmXpNeeded();
+  const xpPct = xpNeeded === Infinity ? 100 : Math.min(100,(S.soulXP/xpNeeded)*100);
+  document.getElementById("xp-val").textContent = xpNeeded === Infinity ? `${S.soulXP} (MAX)` : `${S.soulXP} / ${xpNeeded}`;
+  document.getElementById("xp-bar").style.width = xpPct+"%";
+
+  // Dao Heart bar
+  document.getElementById("dao-val").textContent = Math.floor(S.daoHeart)+"%";
+  document.getElementById("dao-bar").style.width = S.daoHeart+"%";
+  if(S.daoHeart <= 20) { document.getElementById("dao-bar").className = "qi-bar red"; }
+  else if(S.daoHeart >= 80) { document.getElementById("dao-bar").className = "qi-bar green"; }
+  else { document.getElementById("dao-bar").className = "qi-bar green"; }
+
+  // Today stats
+  const allH = allHabitsList();
+  const todayQi = S.completedToday.reduce((a,id)=>a+getHabitQiVal(id),0);
+  document.getElementById("today-qi").textContent = todayQi;
+  document.getElementById("today-done").textContent = `${S.completedToday.length}/${allH.length}`;
+
+  // Tribulation banner
+  const tb = document.getElementById("trib-banner");
+  if(S.tribulation) {
+    tb.style.display="block";
+    document.getElementById("trib-info").innerHTML = `<strong style="color:var(--red)">Challenge:</strong> ${S.tribulation.req}<br>
+      Progress: <strong style="color:var(--gold)">${S.tribulation.daysCompleted} / ${S.tribulation.daysRequired} days</strong>`;
+  } else { tb.style.display="none"; }
+
+  // Enlightened banner
+  document.getElementById("enlightened-banner").style.display = S.enlightenedState ? "block":"none";
+
+  // Habits
+  renderHabits();
+
+  // Profile
+  document.getElementById("prof-name").textContent = S.name;
+  document.getElementById("prof-realm").textContent = realmLabel;
+  document.getElementById("prof-realm").className = `realm-badge ${tierColor}`;
+  document.getElementById("prof-sect").textContent = `🏯 ${S.sect}`;
+  const pathLabels = {warrior:"⚔️ Warrior Path",scholar:"📚 Scholar Path",balance:"☯️ Balance Path"};
+  document.getElementById("prof-path").textContent = pathLabels[S.path]||"";
+  document.getElementById("prof-path").className = `tag ${S.path==="warrior"?"body":S.path==="scholar"?"soul":"mind"}`;
+
+  // Dao Heart icon
+  const dh = S.daoHeart;
+  const dhIcon = document.getElementById("dao-heart-icon");
+  const dhPct = document.getElementById("dao-heart-pct");
+  const dhStatus = document.getElementById("dao-heart-status");
+  dhPct.textContent = Math.floor(dh)+"%";
+  if(dh <= 0) { dhIcon.textContent="💔"; dhIcon.classList.add("cracked"); dhStatus.textContent="Qi Deviation — 0.5x gains!"; }
+  else if(dh <= 30) { dhIcon.textContent="🩸"; dhIcon.classList.add("cracked"); dhStatus.textContent="Dao Heart Cracking"; }
+  else if(dh >= 100) { dhIcon.textContent="❤️‍🔥"; dhIcon.classList.remove("cracked"); dhStatus.textContent="Perfect Dao — +15% Qi!"; }
+  else { dhIcon.textContent="❤️"; dhIcon.classList.remove("cracked"); dhStatus.textContent="Balanced State"; }
+
+  // Sect
+  document.getElementById("sect-name-disp").textContent = S.sect;
+  const sectRankIdx = Math.min(SECT_RANKS.length-1, Math.floor(S.soulXP/1000));
+  document.getElementById("sect-rank").textContent = SECT_RANKS[sectRankIdx];
+  document.getElementById("sect-prestige").textContent = S.stats.totalQi||0;
+
+  // Titles
+  const titlesEl = document.getElementById("titles-list");
+  if(S.titles && S.titles.length > 0) {
+    titlesEl.innerHTML = S.titles.map(tid=>{
+      const t = TITLES_DEF.find(x=>x.id===tid);
+      return t ? `<span class="title-chip">${t.emoji} ${t.name}</span>` : "";
+    }).join("");
+  } else {
+    titlesEl.innerHTML = `<div style="font-size:13px;color:var(--text2)">No titles yet. Keep cultivating...</div>`;
+  }
+
+  // Artifacts
+  const artEl = document.getElementById("artifacts-list");
+  artEl.innerHTML = "";
+  Object.entries(ARTIFACTS).forEach(([realmI, art]) => {
+    if(S.realmIdx >= parseInt(realmI)) {
+      artEl.innerHTML += `<div style="text-align:center;padding:8px 12px;border:1px solid var(--gold);border-radius:8px;background:rgba(201,168,76,0.1)">
+        <div style="font-size:28px">${art.emoji}</div>
+        <div style="font-size:10px;color:var(--gold);letter-spacing:1px">${art.name}</div>
+      </div>`;
+    }
+  });
+  if(artEl.innerHTML === "") artEl.innerHTML = `<div style="font-size:13px;color:var(--text2)">Reach Master I to unlock your first artifact...</div>`;
+
+  // Realm progress list
+  const rpEl = document.getElementById("realm-progress-list");
+  rpEl.innerHTML = REALMS.map((r,i)=>{
+    let status = i < S.realmIdx ? "✅" : i === S.realmIdx ? "⚡" : "🔒";
+    let col = i < S.realmIdx ? "var(--green)" : i === S.realmIdx ? "var(--gold)" : "var(--text2)";
+    return `<div style="display:flex;justify-content:space-between;color:${col}">
+      <span>${status} ${r.name}</span><span>${r.tier}</span></div>`;
+  }).join("");
+
+  // Journal
+  renderJournal();
+
+  // Stats
+  renderStats();
+
+  // Boss
+  renderBoss();
+
+  // Settings
+  document.getElementById("set-name").value = S.name||"";
+  document.getElementById("set-sect").value = S.sect||"";
+  document.getElementById("set-path").value = S.path||"warrior";
+}
+
+// ═══════════════════════════════════════
+// UI HELPERS
+// ═══════════════════════════════════════
+function showView(name, btn) {
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-"+name).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  
+  if(name === "stats") renderStats();
+  if(name === "boss") renderBoss();
+  if(name === "journal") renderJournal();
+
+  // Auto-generate journal when home done
+  if(name === "journal" && S.completedToday.length > 0) {
+    const today = dateStr();
+    const existing = S.journal?.find(j=>j.date===today);
+    if(!existing) {
+      if(!S.journal) S.journal = [];
+      S.journal.push(generateJournalEntry());
+      if(S.journal.length > 90) S.journal = S.journal.slice(-90);
+      save();
+      renderJournal();
+    }
+  }
+}
+
+function openAddHabit() {
+  document.getElementById("add-habit-modal").classList.add("active");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("active");
+}
+
+function addCustomHabit() {
+  const name = document.getElementById("ah-name").value.trim();
+  const qi = parseInt(document.getElementById("ah-qi").value)||20;
+  const cat = document.getElementById("ah-cat").value;
+  if(!name) { showToast("⚠️ Enter a habit name!"); return; }
+  
+  const id = "custom_"+Date.now();
+  const icons = {body:"💪",mind:"🧘",soul:"📚",puri:"🥗",reco:"😴"};
+  if(!S.customHabits) S.customHabits = [];
+  S.customHabits.push({id,name,qi:Math.min(100,Math.max(5,qi)),cat,icon:icons[cat],default:false});
+  S.habits[id] = {streak:0,totalDone:0,lastDone:""};
+  save();
+  closeModal("add-habit-modal");
+  renderHabits();
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  setTimeout(()=>t.style.display="none", 3000);
+}
+
+// ═══════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════
+function saveSettings() {
+  S.name = document.getElementById("set-name").value.trim() || S.name;
+  S.sect = document.getElementById("set-sect").value.trim() || S.sect;
+  save(); renderAll(); showToast("✅ Settings saved!");
+}
+function savePath() {
+  S.path = document.getElementById("set-path").value;
+  save(); renderAll(); showToast("⚡ Cultivation path changed!");
+}
+function exportData() {
+  const blob = new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "dao_of_discipline_backup.json";
+  a.click();
+}
+function importData(e) {
+  const f = e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      S = JSON.parse(ev.target.result);
+      save(); renderAll();
+      showToast("✅ Data restored successfully!");
+    } catch { showToast("❌ Invalid backup file"); }
+  };
+  reader.readAsText(f);
+}
+function resetConfirm() {
+  if(confirm("⚠️ This will ERASE all your progress. Are you absolutely sure? Your cultivation path will be lost.")) {
+    localStorage.clear();
+    location.reload();
+  }
+}
+
+// ═══════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════
+window.addEventListener("load", ()=>{
+  if(load()) {
+    launchApp();
+    // Spawn initial boss if none
+    if(!S.boss) spawnBoss();
+  }
+  // else: onboarding shows automatically
+});
+</script>
+</body>
+</html>
